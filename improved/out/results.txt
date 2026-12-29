@@ -1,0 +1,7 @@
+main_share_pct	27.3520
+side_share_pct	79.8732
+coverage_pct	96.7741
+oews_detailed_rows	830
+rows_exact	771
+rows_unmatched	52
+rows_broad_pool	7

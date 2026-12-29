@@ -1,0 +1,6 @@
+DIAGNOSTICS ONLY (declared before the result in log/frozen.txt)
+variant	main_pct	side_pct
+human ratings, beta	22.1719	78.8236
+strict more than 0.50	25.5431	79.2274
+denominator = matched employment	28.2638	82.5357
+occupations counted unweighted	24.8072	79.4344

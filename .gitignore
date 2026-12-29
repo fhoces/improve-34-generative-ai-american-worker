@@ -1,0 +1,8 @@
+__pycache__/
+*.pdf
+*.zip
+*.xlsx
+.DS_Store
+improved/out/occupations_matched.csv
+improved/inputs/*
+!improved/inputs/SOURCES.tsv

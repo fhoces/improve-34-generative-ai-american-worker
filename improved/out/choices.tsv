@@ -1,0 +1,8 @@
+id	choice	option taken	place in the paper	alternative run as a diagnostic
+C1	rater	GPT-4 ratings (dv_rating)	Appendix, Methodology: "the predicted ChatGPT-4 exposure level"; section on impacts, gender result: "OpenAI's GPT-4 ratings of task susceptibility"	human ratings: 22.17
+C2	exposure statistic	beta (E1 + 0.5 x E2)	Appendix, Methodology: "a midrange exposure rating statistic"	none
+C3	threshold	at least 0.50 (side number: at least 0.10)	Opening summary: "at least 50% of their occupation's tasks"	strictly more than 0.50: 25.54
+C4	employment	BLS OEWS May 2022, national, detailed occupations	Year 2022 in the intro field of the report's charts; BLS in the source lines of Table 1, Table 2 and Figure 3	none
+C5	crosswalk	O*NET-SOC to SOC by first seven characters; unweighted mean within SOC; OEWS aggregates ending in 0 pooled by six characters; other codes unmatched	not stated	none
+C6	denominator	All Occupations row of OEWS (all workers); unmatched count as not exposed	Opening summary: "of all workers"	matched employment only: 28.26
+C7	match of a bound	matched if strictly above 30.0 and below 35.0	Opening summary: "more than 30%"	none

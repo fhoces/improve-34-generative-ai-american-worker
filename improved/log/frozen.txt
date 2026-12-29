@@ -1,0 +1,70 @@
+Public copy. The two sentences quoted from the report in point 1 are replaced by a paraphrase in square brackets, since a public
+repository holds no sentence of the authors. Two internal words in point 6 are replaced by plain ones. The working copy of the note keeps the full quotes and words; nothing else differs.
+
+Frozen note, study 34: "Generative AI, the American worker, and the future of work" (Kinder, de Souza Briggs, Muro, Liu; Brookings Metro, 10 October 2024)
+Written before any share of workers was computed. Clock (output of the command date): Mon Dec 28 19:46:05 PST 2026
+
+1. Main number and its place
+   [Paraphrase: "more than 30%" of all workers are in occupations where "at least 50%" of tasks could be disrupted.]
+   Opening summary of the web page, repeated in the section on likely impacts, which adds the side number:
+   [Paraphrase: "some 85%" of workers face an impact on "at least 10%" of their tasks.] No table or figure prints either number.
+
+2. Match rule
+   The rule of the census, in its words: within 4 percent in levels and the same direction; AND, when the number has one or two digits or the
+   band would also pass a wrong variant or "no effect", it must round to the printed digits. Both conditions hold together.
+   That rule is written for a point. The main number is a bound ("more than 30%"), so it is applied as follows, fixed now:
+   the set of values the words allow is above 30.0 and below 35.0 percent. Reason: the sentence and its companion round to multiples of five
+   (10, 30, 50, 85); a value of 35 or more would have been printed as "more than 35%" or "about a third or more". The main number is MATCHED when
+   our share lies strictly above 30.0 and strictly below 35.0. Below 30.0 is a miss whatever the distance (wrong direction of the words).
+   The 4 percent band is not added around the set: a value below 30 contradicts the words, and the set is already as wide as the 4 percent band
+   around a point of 32.5 (31.2 to 33.8) and wider.
+   Side number "some 85%" is a point: the rule in full, within 4 percent (81.6 to 88.4) AND rounds to 85 (two digits), so 84.5 to 85.49.
+   A side number that misses while the main output matches keeps the level and is reported as a miss.
+
+3. Inputs (address, release)
+   a. Exposure by occupation: occ_level.csv of Eloundou, Manning, Mishkin and Rock, "GPTs are GPTs" (census row 29), public repository
+      https://github.com/openai/GPTs-are-GPTs, file data/occ_level.csv, branch main, fetched 28 December 2026, sha256 40c74f53...1749acb.
+      923 O*NET-SOC 2019 occupations. Column used: dv_rating_beta (GPT-4 ratings, the beta measure).
+      Task file data/full_labelset.tsv of the same repository (sha256 09437890...cb08d8de) is kept for checks only.
+   b. Employment: BLS Occupational Employment and Wage Statistics (OEWS), May 2022, national, cross-industry, file national_M2022_dl.xlsx
+      (https://www.bls.gov/oes/tables.htm; the site refuses scripts). Copy taken from the census project's disk, folder of finished
+      improvement 2536, whose SOURCES.tsv gives its origin as the replication package of Acemoglu, "The Simple Macroeconomics of AI", not a web
+      archive. sha256 19aadce8...a6a99. Units: number of jobs (TOT_EMP), May 2022 reference period, released spring 2023; SOC 2018 codes.
+
+4. Choices the paper leaves open, option chosen, why
+   C1 rater: GPT-4 ratings (dv_rating_*). Why: the appendix says the estimates are "the predicted ChatGPT-4 exposure level" of tasks, and the
+      gender result is attributed to "OpenAI's GPT-4 ratings of task susceptibility". The appendix also says OpenAI used humans and GPT-4; the
+      human ratings are run as a diagnostic only.
+   C2 statistic: beta (E1 + 0.5 x E2), which is the "midrange exposure rating statistic" of the appendix (alpha = E1 only, gamma = E1 + E2).
+   C3 threshold: an occupation counts when its beta is at least 0.50 ("at least 50%"), compared with a tolerance of 1e-9. Side number: at least 0.10.
+   C4 employment release: OEWS May 2022 national. Why: the charts of the report carry the year 2022 in their intro field; no other year is named.
+   C5 crosswalk: O*NET-SOC code -> SOC 2018 detailed code by its first seven characters (e.g. 15-1252.00 -> 15-1252). Several O*NET
+      occupations under one SOC code: unweighted mean of their beta, then the threshold. OEWS rows used: O_GROUP "detailed" only (830 rows).
+      An OEWS detailed code with no O*NET occupation of the same seven characters and that ends in 0 (OEWS aggregates such as 13-1020) is given
+      the unweighted mean of the O*NET occupations whose first six characters match (e.g. 13-102x). Otherwise unmatched.
+   C6 denominator: "all workers" = TOT_EMP of the row 00-0000 All Occupations (147,886,000). Unmatched occupations count as not exposed.
+      Why: the words say "all workers". Coverage (matched employment / total) is reported.
+   C7 the 1,016 occupations named by the authors cannot be reproduced: the public file has 923 occupations with ratings (O*NET-SOC 2019 has 1,016
+      codes in all, some without task data). Recorded, not a choice.
+   Diagnostics declared now, never the result: (i) human ratings, beta; (ii) strict "more than 0.50"; (iii) denominator = matched employment only;
+   (iv) occupation counts unweighted. They are run after the main number and marked as diagnostics.
+   Not built: the runner-up gender split (36% of women, 25% of men): it needs employment by occupation and sex (CPS), not in this build.
+
+5. Tests that must fail (planted errors, run on a copy of the code)
+   P1 wrong filter: keep OEWS "broad" rows with "detailed" ones (double counting).
+   P2 wrong weight: count occupations instead of workers.
+   P3 wrong merge key: SOC code from the first five characters instead of seven.
+   P4 wrong aggregation: max instead of mean of beta within a SOC code.
+   Checks of the run: each OEWS detailed code counted once; sum of detailed employment within 1 percent of the total row; matched coverage at
+   least 90 percent; a hand-computed answer on a small made-up pair of files.
+
+6. What I had seen of the result before this note
+   The census project's notes on this study say that row 29's own share of workers with over half of tasks exposed (beta, human labels) is 19 percent
+   (from the census project's reading of row 29). I had seen no share computed with GPT-4 ratings or with these files. While looking at the inputs I saw that the
+   task-level labels do not average exactly to occ_level.csv (690 of 923 occupations differ by up to 0.107), so the occupation file is used as
+   published; no share of workers was computed.
+
+Added Mon Dec 28 19:46:11 PST 2026, before any result: the shortened hashes above were typed by hand; the full sha256 values are
+occ_level.csv 40c74f53de40aec91c0017d80690cbba915f83a8bb414bcf2f884692f1749acb
+full_labelset.tsv 094378905e1f3349e50a9a83dc69643a2ef227954d611c8316a46da08cb3d8de
+national_M2022_dl.xlsx 19aadce804696b04d3df63215b89e112a9956c7ea3da7d5e23bd4ab1ad8d6a99 (the "a6a99" ending above is a typing slip)

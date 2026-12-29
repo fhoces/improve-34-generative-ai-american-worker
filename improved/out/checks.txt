@@ -1,0 +1,6 @@
+result	check	ours	target
+PASS	each OEWS detailed code once	0	0
+PASS	detailed employment within 1 percent of the All Occupations row	147884760	147886000
+PASS	matched employment at least 90 percent of all workers	96.77	90.00
+FAIL	MAIN: share with at least 50% of tasks exposed lies in (30.0, 35.0)	27.35	more than 30%
+FAIL	SIDE: share with at least 10% of tasks exposed within 4% of 85 and rounds to 85	79.87	some 85%

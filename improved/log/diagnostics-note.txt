@@ -1,0 +1,8 @@
+Written after the result (Mon Dec 28 19:47:44 PST 2026). Diagnostics only, marked as such; nothing here changes the result.
+Main 27.35 (target: more than 30%), side 79.87 (target: some 85%). Both miss under the frozen rule.
+Coverage: 96.77 percent of all workers are matched. 52 OEWS detailed codes (4.77 million workers) have no O*NET occupation under the frozen
+crosswalk; most are OEWS codes that join several SOC codes (for example 25-9045 Teaching Assistants, 53-1047 transport supervisors).
+Even if all of them counted as exposed, the main share would be at most 27.35 + 3.23 = 30.58; with the matched denominator it is 28.26.
+So the crosswalk alone does not explain the gap. The authors name 1,016 occupations in data "shared by OpenAI"; the public file has 923.
+The shared data may differ from the public file; this cannot be checked from public material.
+No other variant was tried.

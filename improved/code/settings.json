@@ -1,0 +1,18 @@
+{
+  "rater": "dv",
+  "_rater": "C1. dv = GPT-4 ratings; human = human ratings. Appendix: 'the predicted ChatGPT-4 exposure level'; gender result: 'OpenAI's GPT-4 ratings'.",
+  "statistic": "beta",
+  "_statistic": "C2. Appendix: 'a midrange exposure rating statistic' = beta (E1 + 0.5 x E2).",
+  "threshold_main": 0.5,
+  "threshold_side": 0.1,
+  "comparison": ">=",
+  "_threshold": "C3. Opening summary: 'at least 50% of their occupation's tasks'; side number: 'at least 10% of their work tasks'.",
+  "tolerance": 1e-9,
+  "oews_group": "detailed",
+  "_oews": "C4. OEWS May 2022 national; charts of the report carry the year 2022. Detailed occupations only.",
+  "soc_pool": "mean",
+  "broad_fallback": true,
+  "_crosswalk": "C5. O*NET-SOC code to SOC 2018 by first seven characters; mean within a SOC code; OEWS aggregates ending in 0 pooled by first six characters.",
+  "denominator": "total_row",
+  "_denominator": "C6. 'of all workers': TOT_EMP of 00-0000 All Occupations; unmatched occupations count as not exposed. Alternative: matched."
+}

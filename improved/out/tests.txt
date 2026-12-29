@@ -1,0 +1,8 @@
+PASS	main	45.0	45.0
+PASS	side	55.0	55.0
+PASS	rows	6	6
+PASS	unmatched	1	1
+CAUGHT	P1 wrong filter: broad rows kept
+CAUGHT	P2 wrong weight: occupations counted
+CAUGHT	P3 wrong merge key: five characters
+CAUGHT	P4 wrong aggregation: max within SOC
