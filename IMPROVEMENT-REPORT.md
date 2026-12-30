@@ -6,7 +6,7 @@
 | Authors | Molly Kinder, Xavier de Souza Briggs, Mark Muro and Sifan Liu (Brookings Metro), 2024 |
 | Version used | Web report of 10 October 2024, https://www.brookings.edu/articles/generative-ai-the-american-worker-and-the-future-of-work/ |
 | Census score before | 2 of 6: method described in detail; no code or data published |
-| Census score after | 4 of 6: code written by the census project runs from public files (the cited exposure scores and BLS employment), and the main number does not come out; mark "our code" |
+| Census score after | 5 of 6 since 29 December 2026 (matches, from processed data or inputs as printed), under the match rule of that date: within 10 percent of the printed number (note of 29 December 2026 below). Before: 4 of 6: code written by the census project runs from public files (the cited exposure scores and BLS employment), and the main number does not come out; mark "our code" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5 (code, checks, report), under the census project's improvement protocol |
 | Cost | 4.13 dollars at API list prices: 1.66 for the searches, the code and its checks and 2.47 for the second check and this repository |
@@ -70,3 +70,9 @@ Python 3 with pandas and openpyxl. From the folder `improved/`, with the two inp
 - `improved/out/`: checks, results, diagnostics, the results of the tests and the list of choices.
 - `improved/log/`: the note written before any result (`frozen.txt`) and the note on the diagnostics written after it.
 - `improved/inputs/SOURCES.tsv`: the address, date and sha256 of each input file. The files themselves are not here.
+
+## Note of 29 December 2026: the 10 percent match rule
+
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. This report was written under the earlier rule (within 4 percent, and in some cases rounding to the printed digits). Nothing in the code or the outputs changed. The report prints a bound, "more than 30 percent". Under the new rule a printed bound is compared as the printed number: 27.4 is 8.7 percent below 30, a match, although it lies below the bound. The side share, 79.9 against "some 85 percent", is 6.0 percent below.
+
+29 December 2026: level 4 to 5, match rule changed to within 10 percent of the printed number (was 4 percent and rounding).
