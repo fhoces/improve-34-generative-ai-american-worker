@@ -5,8 +5,8 @@
 | Study | Generative AI, the American worker, and the future of work |
 | Authors | Molly Kinder, Xavier de Souza Briggs, Mark Muro and Sifan Liu (Brookings Metro), 2024 |
 | Version used | Web report of 10 October 2024, https://www.brookings.edu/articles/generative-ai-the-american-worker-and-the-future-of-work/ |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 5 of 7: code written by the census project runs from public files (the cited exposure scores and BLS employment), and the main number does not come out; mark "our code" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 4 of 6: code written by the census project runs from public files (the cited exposure scores and BLS employment), and the main number does not come out; mark "our code" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5 (code, checks, report), under the census project's improvement protocol |
 | Cost | 4.13 dollars at API list prices: 1.66 for the searches, the code and its checks and 2.47 for the second check and this repository |
